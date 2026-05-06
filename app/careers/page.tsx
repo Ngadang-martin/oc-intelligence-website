@@ -38,7 +38,15 @@ const values = [
   },
 ];
 
-const roles = [
+type Role = {
+  title: string;
+  location: string;
+  type: string;
+  body: string;
+  skills: string[];
+};
+
+const roles: Role[] = [
   // {
   //   title: "Principal Engineer · Reasoning Substrate",
   //   location: "London / Remote (UK or EU)",
