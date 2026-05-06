@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-background": "#191c1e",
+                  "error": "#ba1a1a",
+                  "on-tertiary-container": "#fdfcff",
+                  "secondary-fixed-dim": "#ddb7ff",
+                  "inverse-surface": "#2d3133",
+                  "on-secondary": "#ffffff",
+                  "on-secondary-fixed-variant": "#6900b3",
+                  "on-tertiary": "#ffffff",
+                  "primary-container": "#6063ee",
+                  "on-primary-fixed-variant": "#2f2ebe",
+                  "on-tertiary-fixed-variant": "#004883",
+                  "background": "#f7f9fb",
+                  "on-error": "#ffffff",
+                  "on-primary-container": "#fffbff",
+                  "on-primary-fixed": "#07006c",
+                  "outline": "#767586",
+                  "on-surface-variant": "#464554",
+                  "on-primary": "#ffffff",
+                  "surface": "#f7f9fb",
+                  "surface-tint": "#494bd6",
+                  "secondary-container": "#9c48ea",
+                  "primary-fixed-dim": "#c0c1ff",
+                  "inverse-primary": "#c0c1ff",
+                  "error-container": "#ffdad6",
+                  "tertiary": "#005da8",
+                  "surface-container-highest": "#e0e3e5",
+                  "tertiary-fixed": "#d4e3ff",
+                  "surface-container": "#eceef0",
+                  "secondary-fixed": "#f0dbff",
+                  "surface-dim": "#d8dadc",
+                  "on-tertiary-fixed": "#001c39",
+                  "surface-container-low": "#f2f4f6",
+                  "on-surface": "#191c1e",
+                  "inverse-on-surface": "#eff1f3",
+                  "secondary": "#8127cf",
+                  "tertiary-container": "#2676c8",
+                  "on-error-container": "#93000a",
+                  "surface-variant": "#e0e3e5",
+                  "primary": "#4648d4",
+                  "on-secondary-fixed": "#2c0051",
+                  "tertiary-fixed-dim": "#a4c9ff",
+                  "outline-variant": "#c7c4d7",
+                  "surface-container-high": "#e6e8ea",
+                  "on-secondary-container": "#fffbff",
+                  "surface-bright": "#f7f9fb",
+                  "surface-container-lowest": "#ffffff",
+                  "primary-fixed": "#e1e0ff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "margin": "64px",
+                  "sm": "8px",
+                  "md": "16px",
+                  "xs": "4px",
+                  "xl": "40px",
+                  "gutter": "24px",
+                  "lg": "24px",
+                  "xxl": "80px"
+          },
+          "fontFamily": {
+                  "label-caps": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "h2": ["Manrope"],
+                  "h1": ["Manrope"],
+                  "h3": ["Manrope"],
+                  "body-md": ["Inter"],
+                  "body-sm": ["Inter"]
+          },
+          "fontSize": {
+                  "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                  "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                  "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #f7f9fb;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(129, 39, 207, 0.05) 0px, transparent 50%);
+    }
+    .frosted-glass {
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.03);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      border-bottom: 2px solid rgba(118, 117, 134, 0.2);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.8);
+      border-bottom-color: #4648d4;
+      box-shadow: none;
+      outline: none;
+    }
+    .silk-gradient {
+      background: linear-gradient(135deg, #4648d4 0%, #8127cf 100%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-2xl border-b border-white/40 dark:border-slate-800/50 shadow-[0_8px_32px_0_rgba(99,102,241,0.05)]">
+<nav class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white font-h1">
+        OC-Intelligence
+      </div>
+<div class="hidden md:flex items-center space-x-8 font-manrope font-medium tracking-tight">
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-300" href="#">Services</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-300" href="#">Industries</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-300" href="#">Case Studies</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-300" href="#">About</a>
+</div>
+<button class="active:scale-95 transition-transform silk-gradient text-white px-6 py-2.5 rounded-full font-manrope font-semibold text-sm">
+        Get Consultation
+      </button>
+</nav>
+</header>
+<main class="max-w-7xl mx-auto px-8 py-xxl">
+<!-- Hero Section -->
+<section class="mb-xxl text-center max-w-3xl mx-auto">
+<span class="font-label-caps text-primary mb-md block">CONNECT WITH PRECISION</span>
+<h1 class="font-h1 text-on-background mb-lg">Secure Your Intelligence Architecture</h1>
+<p class="font-body-lg text-on-surface-variant">Engage with our senior strategy team to redefine your enterprise digital landscape through ethereal precision and data-driven foresight.</p>
+</section>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Contact Info & Brand Visual -->
+<div class="lg:col-span-5 space-y-lg">
+<div class="frosted-glass p-xl rounded-xl relative overflow-hidden group">
+<div class="absolute -right-20 -top-20 w-64 h-64 silk-gradient opacity-10 rounded-full blur-3xl group-hover:opacity-20 transition-opacity"></div>
+<h3 class="font-h3 mb-xl">Global Intelligence Hubs</h3>
+<div class="space-y-xl">
+<div class="flex items-start space-x-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">location_on</span>
+<div>
+<p class="font-manrope font-bold text-on-surface">London Strategy Lab</p>
+<p class="text-on-surface-variant text-body-sm">42 Ethereal Plaza, Mayfair<br/>United Kingdom</p>
+</div>
+</div>
+<div class="flex items-start space-x-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">mail</span>
+<div>
+<p class="font-manrope font-bold text-on-surface">Digital Correspondence</p>
+<p class="text-on-surface-variant text-body-sm">intelligence@oc-intel.com</p>
+</div>
+</div>
+<div class="flex items-start space-x-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">call</span>
+<div>
+<p class="font-manrope font-bold text-on-surface">Consultation Line</p>
+<p class="text-on-surface-variant text-body-sm">+44 (0) 20 7946 0123</p>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-xl border-t border-white/40">
+<p class="font-label-caps text-on-surface-variant mb-md uppercase tracking-widest">Global Reach</p>
+<div class="flex space-x-sm">
+<span class="px-3 py-1 bg-surface-container rounded-full text-xs font-medium text-on-surface-variant">NEW YORK</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-xs font-medium text-on-surface-variant">SINGAPORE</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-xs font-medium text-on-surface-variant">ZURICH</span>
+</div>
+</div>
+</div>
+<!-- Visual Element -->
+<div class="rounded-xl overflow-hidden aspect-video shadow-2xl relative">
+<img class="w-full h-full object-cover" data-alt="A sophisticated corporate interior featuring a minimalist reception area with high-end glass architectural details and soft, atmospheric lighting. The scene is bathed in a serene light-mode palette of whites and soft blues, evoking a sense of calm technological precision and professional excellence. The depth of field is shallow, highlighting the smooth textures and ethereal quality of the office space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiEg-zWrR4LKiukV4Cc0d8oiAwYjPLpgthOF5jezRPMZ1ImalWjRgIq14ec5TGChtU4ZoBqrGW9ohhmStWv27drRXtgrdKETl4Uk5BH49-6DTMjKmy92e_vTYv6tDcUS9sf_I71g7T6Wq9JkhEsJ76-CJWNguT-Fa7Y2zrrqEt2_Yx-3XzCopgYC3sz9nd5NR_mKM9oPKKEmho7Hrin2UYBsRRJAQ5M0SPIbsY56RD5fftzK-xRqXf4WJv2HFSqLmA0RYcRTXcp10"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<span class="font-label-caps text-white bg-primary/80 backdrop-blur-md px-3 py-1 rounded">London HQ</span>
+</div>
+</div>
+</div>
+<!-- Sophisticated Form -->
+<div class="lg:col-span-7">
+<div class="frosted-glass p-xl rounded-xl">
+<h2 class="font-h2 text-on-background mb-sm">Inquiry Portal</h2>
+<p class="text-on-surface-variant mb-xl">Provide your corporate details to initiate the consultation sequence.</p>
+<form class="space-y-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-caps text-on-surface-variant">FULL NAME</label>
+<input class="glass-input w-full py-3 px-0 text-on-surface focus:ring-0" placeholder="Arthur Sterling" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-on-surface-variant">CORPORATE EMAIL</label>
+<input class="glass-input w-full py-3 px-0 text-on-surface focus:ring-0" placeholder="a.sterling@enterprise.com" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-caps text-on-surface-variant">ORGANIZATION</label>
+<input class="glass-input w-full py-3 px-0 text-on-surface focus:ring-0" placeholder="Global Systems Inc." type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-on-surface-variant">INDUSTRY</label>
+<select class="glass-input w-full py-3 px-0 text-on-surface focus:ring-0 appearance-none bg-transparent">
+<option>FinTech &amp; Digital Assets</option>
+<option>Advanced Manufacturing</option>
+<option>Bio-Intelligence</option>
+<option>Aerospace &amp; Defense</option>
+</select>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-on-surface-variant">CONSULTATION SCOPE</label>
+<div class="flex flex-wrap gap-sm pt-sm">
+<label class="cursor-pointer group">
+<input class="hidden peer" name="scope" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant peer-checked:bg-primary-fixed peer-checked:border-primary peer-checked:text-primary transition-all text-sm font-medium">Strategic Audit</span>
+</label>
+<label class="cursor-pointer group">
+<input class="hidden peer" name="scope" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant peer-checked:bg-primary-fixed peer-checked:border-primary peer-checked:text-primary transition-all text-sm font-medium">Implementation</span>
+</label>
+<label class="cursor-pointer group">
+<input checked="" class="hidden peer" name="scope" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant peer-checked:bg-primary-fixed peer-checked:border-primary peer-checked:text-primary transition-all text-sm font-medium">Full Partnership</span>
+</label>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-caps text-on-surface-variant">MESSAGE</label>
+<textarea class="glass-input w-full py-3 px-0 text-on-surface focus:ring-0 resize-none" placeholder="Briefly describe your intelligence objectives..." rows="4"></textarea>
+</div>
+<div class="pt-lg">
+<button class="w-full silk-gradient text-white font-manrope font-bold py-4 rounded-xl shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center space-x-md">
+<span>Request Exclusive Consultation</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center text-body-sm text-on-surface-variant mt-lg italic">
+                Our protocol ensures a response within 4 hours of submission.
+              </p>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12 font-manrope text-sm leading-relaxed">
+<div class="col-span-1 md:col-span-1">
+<span class="text-lg font-bold text-slate-900 dark:text-white mb-4 block">OC-Intelligence</span>
+<p class="text-slate-500 dark:text-slate-400">Architecting the future of corporate consciousness through algorithmic precision.</p>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-md">Company</h4>
+<ul class="space-y-sm">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Services</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Industries</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">About Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-md">Connect</h4>
+<ul class="space-y-sm">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">LinkedIn</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Twitter / X</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">GitHub</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-background mb-md">Legal</h4>
+<ul class="space-y-sm">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Security Protocols</a></li>
+</ul>
+</div>
+<div class="col-span-full pt-12 border-t border-slate-200 dark:border-slate-800 text-center">
+<p class="text-slate-500 dark:text-slate-400">© 2024 OC-Intelligence. Ethereal Precision in Digital Intelligence.</p>
+</div>
+</div>
+</footer>
+</body></html>

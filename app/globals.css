@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #f7f9fb;
+  --color-surface-dim: #d8dadc;
+  --color-surface-bright: #f7f9fb;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container: #eceef0;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+  --color-surface-variant: #e0e3e5;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #464554;
+  --color-inverse-surface: #2d3133;
+  --color-inverse-on-surface: #eff1f3;
+  --color-outline: #767586;
+  --color-outline-variant: #c7c4d7;
+  --color-surface-tint: #494bd6;
+  --color-primary: #4648d4;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #6063ee;
+  --color-on-primary-container: #fffbff;
+  --color-inverse-primary: #c0c1ff;
+  --color-secondary: #8127cf;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #9c48ea;
+  --color-on-secondary-container: #fffbff;
+  --color-tertiary: #005da8;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #2676c8;
+  --color-on-tertiary-container: #fdfcff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-primary-fixed: #e1e0ff;
+  --color-primary-fixed-dim: #c0c1ff;
+  --color-on-primary-fixed: #07006c;
+  --color-on-primary-fixed-variant: #2f2ebe;
+  --color-secondary-fixed: #f0dbff;
+  --color-secondary-fixed-dim: #ddb7ff;
+  --color-on-secondary-fixed: #2c0051;
+  --color-on-secondary-fixed-variant: #6900b3;
+  --color-tertiary-fixed: #d4e3ff;
+  --color-tertiary-fixed-dim: #a4c9ff;
+  --color-on-tertiary-fixed: #001c39;
+  --color-on-tertiary-fixed-variant: #004883;
+  --color-background: #f7f9fb;
+  --color-on-background: #191c1e;
+
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-on-background);
+  --font-display: var(--font-manrope);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(129, 39, 207, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.05);
+}
+
+@utility frosted-glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.05);
+}
+
+@utility light-leak-border {
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-left: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+@utility silk-gradient {
+  background: linear-gradient(135deg, #4648d4 0%, #8127cf 100%);
+}
+
+@utility silk-gradient-h {
+  background: linear-gradient(to right, #4648d4 0%, #8127cf 100%);
+}
+
+@utility ethereal-blur {
+  filter: blur(60px);
+  opacity: 0.18;
+}
+
+@utility ethereal-orb-primary {
+  filter: blur(60px);
+  opacity: 0.18;
+  background: radial-gradient(circle, #6366f1 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+@utility ethereal-orb-secondary {
+  filter: blur(60px);
+  opacity: 0.18;
+  background: radial-gradient(circle, #8127cf 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #4648d4 0%, #8127cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.icon {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon-fill {
+  font-variation-settings: "FILL" 1;
+}
+
+/* ---------- Animations & motion ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes oc-orb-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(30px, -22px, 0) scale(1.05);
+  }
+}
+
+@keyframes oc-orb-drift-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, 24px, 0) scale(1.07);
+  }
+}
+
+@keyframes oc-gradient-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes oc-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oc-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+main {
+  animation: oc-page-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ethereal-orb-primary {
+  animation: oc-orb-drift 18s ease-in-out infinite;
+}
+
+.ethereal-orb-secondary {
+  animation: oc-orb-drift-alt 22s ease-in-out infinite;
+  animation-delay: -6s;
+}
+
+.text-gradient {
+  background-size: 200% 200%;
+  animation: oc-gradient-pan 12s ease-in-out infinite;
+}
+
+/* Glass card hover lift — subtle, calm */
+.glass-card,
+.frosted-glass {
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.glass-card:hover,
+.frosted-glass:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 56px 0 rgba(99, 102, 241, 0.12);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Floating-chip ambient bob — opt-in via .float-bob */
+.float-bob {
+  animation: oc-float 6s ease-in-out infinite;
+}
+.float-bob.bob-delay {
+  animation-delay: -2.5s;
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-stagger.reveal-shown > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-stagger.reveal-shown > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(2) {
+  transition-delay: 70ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(3) {
+  transition-delay: 140ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(4) {
+  transition-delay: 210ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(5) {
+  transition-delay: 280ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(6) {
+  transition-delay: 350ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(7) {
+  transition-delay: 420ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(8) {
+  transition-delay: 490ms;
+}
+.reveal-stagger.reveal-shown > *:nth-child(n + 9) {
+  transition-delay: 560ms;
+}
+
+/* Underline grow on text links */
+.link-underline {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  main,
+  .ethereal-orb-primary,
+  .ethereal-orb-secondary,
+  .text-gradient,
+  .float-bob {
+    animation: none !important;
+  }
+  .glass-card,
+  .frosted-glass,
+  .glass-card:hover,
+  .frosted-glass:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

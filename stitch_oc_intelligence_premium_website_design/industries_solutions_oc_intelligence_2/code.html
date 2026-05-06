@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#191c1e",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#fdfcff",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-tertiary-fixed-variant": "#004883",
+                        "background": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-primary-fixed": "#07006c",
+                        "outline": "#767586",
+                        "on-surface-variant": "#464554",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#494bd6",
+                        "secondary-container": "#9c48ea",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "inverse-primary": "#c0c1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#005da8",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#d4e3ff",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#f0dbff",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed": "#001c39",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#8127cf",
+                        "tertiary-container": "#2676c8",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#4648d4",
+                        "on-secondary-fixed": "#2c0051",
+                        "tertiary-fixed-dim": "#a4c9ff",
+                        "outline-variant": "#c7c4d7",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#fffbff",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e1e0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "64px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "40px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "xxl": "80px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Manrope"],
+                        "h1": ["Manrope"],
+                        "h3": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.05);
+        }
+        .light-leak {
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.8) 0%, transparent 70%);
+        }
+        .ethereal-glow {
+            filter: blur(80px);
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            opacity: 0.15;
+            z-index: -1;
+        }
+        .silk-gradient {
+            background: linear-gradient(to right, #4648d4, #8127cf);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<nav class="sticky top-0 w-full z-50 bg-white/70 backdrop-blur-2xl border-b border-white/40 shadow-[0_8px_32px_0_rgba(99,102,241,0.05)]">
+<div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
+<div class="text-xl font-bold tracking-tighter text-slate-900">OC-Intelligence</div>
+<div class="hidden md:flex items-center gap-8 font-manrope font-medium tracking-tight text-slate-600">
+<a class="hover:text-indigo-500 transition-colors duration-300" href="#">Services</a>
+<a class="text-indigo-600 border-b-2 border-indigo-600 pb-1" href="#">Industries</a>
+<a class="hover:text-indigo-500 transition-colors duration-300" href="#">Case Studies</a>
+<a class="hover:text-indigo-500 transition-colors duration-300" href="#">About</a>
+</div>
+<button class="bg-indigo-600 text-white px-6 py-2.5 rounded-full font-manrope font-semibold hover:bg-indigo-700 transition-all active:scale-95">
+                Get Consultation
+            </button>
+</div>
+</nav>
+<main class="relative overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] ethereal-glow rounded-full"></div>
+<div class="absolute bottom-[20%] left-[-5%] w-[400px] h-[400px] ethereal-glow rounded-full bg-secondary opacity-10"></div>
+<section class="max-w-7xl mx-auto px-8 pt-24 pb-xxl text-center">
+<span class="font-label-caps text-primary mb-md block">GLOBAL INTELLIGENCE NETWORK</span>
+<h1 class="font-h1 text-on-background mb-lg max-w-4xl mx-auto leading-tight">
+                Architecting Intelligence for a <span class="text-transparent bg-clip-text silk-gradient">Smarter Global Ecosystem</span>
+</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                We deploy ethereal precision across critical infrastructure, transforming legacy data into visionary insights for the world's most vital sectors.
+            </p>
+</section>
+<section class="max-w-7xl mx-auto px-8 pb-xxl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<div class="md:col-span-8 group relative overflow-hidden glass-card rounded-xl p-xl">
+<div class="flex flex-col md:flex-row gap-lg items-start">
+<div class="flex-1">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">medical_services</span>
+<h2 class="font-h2 text-on-background mb-md">Healthcare</h2>
+<p class="font-body-md text-on-surface-variant mb-lg">
+                                Synchronizing patient records with predictive diagnostics. Our nodes analyze biometric streams in real-time, enabling preventative care at a global scale.
+                            </p>
+<ul class="space-y-sm text-on-surface">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Predictive Diagnostics</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Bio-Data Encryption</li>
+</ul>
+</div>
+<div class="flex-1 h-64 md:h-full rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic medical laboratory setting with soft cool blue lighting and floating holographic representations of DNA strands. A professional scientist in a clean white environment interacts with a translucent glass display showing complex biological data nodes. The aesthetic is ultra-modern, clean, and clinical, emphasizing advanced technology and ethereal precision in healthcare." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYUaoT9KnUH_wdX48Q7Ws1H0-s_AC04VaUbtSTdoE1UfZzzlR5szYOCrNLhB6-J7iZkAv16g4xAOTdeu9A9eVkmo1e2L7BrNzFBhBs-0rV4NX2QWUoyYJsFdHezluzo0Y7HUow7UrXqOU2S7sYE9HAkbYR_Tz3zz6XuPzF_7Prj0pwOBy07ld7TXnE6XCHriAFErf9K_LesC2p0S3RVXCU0viYarRKHayC2dprZ74U1r58bWP8qKKtNoTrQWk_UiM93dchiPi5KNk"/>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 glass-card rounded-xl p-xl flex flex-col justify-between group">
+<div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-md">account_balance</span>
+<h2 class="font-h2 text-on-background mb-md">Finance</h2>
+<p class="font-body-sm text-on-surface-variant mb-lg">
+                            Quantum-ready security layers protecting high-frequency transactions and algorithmic wealth management.
+                        </p>
+</div>
+<div class="mt-auto h-40 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Abstract visualization of financial markets featuring glowing purple and indigo data streams flowing across a dark glass surface. Prismatic light reflects off geometric shapes that resemble digital currency symbols. The mood is sophisticated and high-stakes, utilizing a high-contrast palette of deep violets and bright white light-leaks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4jh_sLbeXZjV_v1nDAPdxuadQZ5424v1vl97jnFlXbqn5oX2MxfRCngROLqLHaZYkw5hg1KdfQDe9b5dFyuj3oiWDVPmKX4XNevNzuq8KiKLqXOCjENoaypYliP7UMkYV9ns89dDzhcnS7Jw__JJkr8VokSRVu9U9Iy7OPAuJFZEmO8Fzq05K3K-s9eSHZ2vyLJpQrwfR5sewbX2siEC0KH6bE55DxADDryxcYcfemJd-qwW0siICUV4T-7lvgxBdGMUEt5ahA_k"/>
+</div>
+</div>
+<div class="md:col-span-4 glass-card rounded-xl p-xl group">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">local_shipping</span>
+<h3 class="font-h3 text-on-background mb-md">Logistics</h3>
+<p class="font-body-sm text-on-surface-variant">
+                        Autonomous routing engines optimizing global supply chains through silk-smooth data integration and predictive delay mitigation.
+                    </p>
+<div class="mt-xl h-32 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-3xl">route</span>
+</div>
+</div>
+<div class="md:col-span-4 glass-card rounded-xl p-xl bg-indigo-600/5 group border-indigo-200/50">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">assured_workload</span>
+<h3 class="font-h3 text-on-background mb-md">Government</h3>
+<p class="font-body-sm text-on-surface-variant">
+                        Sovereign-grade intelligence for public safety and digital identity governance, ensuring transparency and resilient civic infrastructure.
+                    </p>
+<div class="mt-xl flex -space-x-4">
+<div class="w-12 h-12 rounded-full border-2 border-white glass-card"></div>
+<div class="w-12 h-12 rounded-full border-2 border-white glass-card"></div>
+<div class="w-12 h-12 rounded-full border-2 border-white glass-card"></div>
+</div>
+</div>
+<div class="md:col-span-4 glass-card rounded-xl p-xl group">
+<span class="material-symbols-outlined text-secondary text-4xl mb-md">school</span>
+<h3 class="font-h3 text-on-background mb-md">Education</h3>
+<p class="font-body-sm text-on-surface-variant">
+                        Adaptive learning platforms that evolve with the student, leveraging cognitive intelligence to bridge global knowledge gaps.
+                    </p>
+</div>
+<div class="md:col-span-4 glass-card rounded-xl p-xl group overflow-hidden relative">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-4xl mb-md">bolt</span>
+<h3 class="font-h3 text-on-background mb-md">Energy</h3>
+<p class="font-body-sm text-on-surface-variant">
+                            Smart grid optimization for renewable integration, reducing carbon overhead through algorithmic load balancing.
+                        </p>
+</div>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10">
+<span class="material-symbols-outlined text-[120px]">electric_bolt</span>
+</div>
+</div>
+<div class="md:col-span-8 glass-card rounded-xl overflow-hidden group">
+<div class="flex flex-col md:flex-row h-full">
+<div class="flex-1 p-xl">
+<span class="material-symbols-outlined text-secondary text-4xl mb-md">precision_manufacturing</span>
+<h2 class="font-h2 text-on-background mb-md">Manufacturing</h2>
+<p class="font-body-md text-on-surface-variant">
+                                Realizing the vision of Industry 5.0 with human-centric automation. Our systems predict machine failure before it occurs, ensuring zero-downtime production environments.
+                            </p>
+</div>
+<div class="flex-1 relative">
+<img class="w-full h-full object-cover" data-alt="Close-up of a high-tech robotic arm assembly line in a minimalist factory setting. The lighting is bright and atmospheric with a soft focus background. Clean metallic surfaces reflect soft indigo light from overhead LED panels. The image conveys a sense of high-precision engineering and silent, efficient technological power within a premium industrial space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-DCD5kDlt5njj3nWFVI4P-CW1_LgElPCT2BzGuq6SJezeiBjQjyB9gz6DlSGLizhNohgjXVOBD85EQjeR_MOIqmeExT4unCBNK8R4xkkl7ifFcoG9Nc7DsmgAw1JGXEW8SLwvEqwbNxQwtNvUH4ErcCekz_YKHYQzyzlvDIKGnyk8UTdIlan_tYN9k5jvWjV44rjgXI1o6UDVGsqHcmYg-y3QCEHOoc8RTCcHsYcWWjIUpIXOUeKZerljYPj7iJq9k19SFmp8Dtg"/>
+</div>
+</div>
+</div>
+<div class="md:col-span-12 glass-card rounded-xl p-xl relative overflow-hidden">
+<div class="md:flex items-center gap-xxl relative z-10">
+<div class="md:w-1/2">
+<span class="material-symbols-outlined text-primary text-5xl mb-md">location_city</span>
+<h2 class="font-h1 text-on-background mb-md">Smart Cities</h2>
+<p class="font-body-lg text-on-surface-variant mb-xl">
+                                Harmonizing urban life through data nodes. We manage traffic flow, waste cycles, and emergency response through a unified intelligence layer that breathes with the city.
+                            </p>
+<button class="bg-on-background text-white px-8 py-3 rounded-lg font-manrope font-bold hover:bg-slate-800 transition-all">
+                                View Urban Solutions
+                            </button>
+</div>
+<div class="md:w-1/2 mt-xl md:mt-0 grid grid-cols-2 gap-md">
+<div class="p-lg bg-white/40 rounded-xl">
+<span class="font-h2 text-primary">32%</span>
+<p class="font-body-sm text-on-surface-variant">Traffic Reduction</p>
+</div>
+<div class="p-lg bg-white/40 rounded-xl">
+<span class="font-h2 text-secondary">40%</span>
+<p class="font-body-sm text-on-surface-variant">Energy Efficiency</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-8 py-xxl">
+<div class="glass-card rounded-3xl p-xxl text-center relative overflow-hidden">
+<div class="absolute inset-0 silk-gradient opacity-5"></div>
+<h2 class="font-h1 text-on-background mb-md">Ready for the Next Era?</h2>
+<p class="font-body-lg text-on-surface-variant mb-xl max-w-2xl mx-auto">
+                    Partner with OC-Intelligence to redefine your industry standards through ethereal precision and digital intelligence.
+                </p>
+<div class="flex flex-col sm:flex-row gap-md justify-center">
+<button class="bg-indigo-600 text-white px-10 py-4 rounded-full font-manrope font-bold text-lg hover:shadow-lg hover:shadow-indigo-500/30 transition-all">
+                        Inquire Now
+                    </button>
+<button class="bg-transparent border border-outline text-on-background px-10 py-4 rounded-full font-manrope font-bold text-lg hover:bg-white/50 transition-all">
+                        Technical Specs
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-16 bg-slate-50/50 backdrop-blur-md border-t border-slate-200">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12 font-manrope text-sm leading-relaxed">
+<div>
+<span class="text-lg font-bold text-slate-900 mb-4 block">OC-Intelligence</span>
+<p class="text-slate-500">Architecting the future of global intelligence with ethereal precision.</p>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-md">Core Services</h4>
+<ul class="space-y-sm text-slate-500">
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">Neural Networks</a></li>
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">Edge Intelligence</a></li>
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">Cyber-Architecture</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-md">Company</h4>
+<ul class="space-y-sm text-slate-500">
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">Our Story</a></li>
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">LinkedIn</a></li>
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-md">Legal</h4>
+<ul class="space-y-sm text-slate-500">
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-indigo-500 transition-all underline-offset-4 hover:underline" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-slate-200 text-center text-slate-400">
+            © 2024 OC-Intelligence. Ethereal Precision in Digital Intelligence.
+        </div>
+</footer>
+</body></html>

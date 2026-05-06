@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#191c1e",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#fdfcff",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#6063ee",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-tertiary-fixed-variant": "#004883",
+                    "background": "#f7f9fb",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed": "#07006c",
+                    "outline": "#767586",
+                    "on-surface-variant": "#464554",
+                    "on-primary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "surface-tint": "#494bd6",
+                    "secondary-container": "#9c48ea",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "inverse-primary": "#c0c1ff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#005da8",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-fixed": "#d4e3ff",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed": "#f0dbff",
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-fixed": "#001c39",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface": "#191c1e",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary": "#8127cf",
+                    "tertiary-container": "#2676c8",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e0e3e5",
+                    "primary": "#4648d4",
+                    "on-secondary-fixed": "#2c0051",
+                    "tertiary-fixed-dim": "#a4c9ff",
+                    "outline-variant": "#c7c4d7",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary-container": "#fffbff",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#e1e0ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "64px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "xl": "40px",
+                    "gutter": "24px",
+                    "lg": "24px",
+                    "xxl": "80px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h2": ["Manrope"],
+                    "h1": ["Manrope"],
+                    "h3": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.05);
+        }
+        .light-leak-border {
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            border-left: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .silk-gradient {
+            background: linear-gradient(135deg, #4648d4 0%, #8127cf 100%);
+        }
+        .ethereal-blur {
+            filter: blur(60px);
+            opacity: 0.15;
+            background: radial-gradient(circle, #6366F1 0%, rgba(255,255,255,0) 70%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-2xl border-b border-white/40 dark:border-slate-800/50 shadow-[0_8px_32px_0_rgba(99,102,241,0.05)] h-20">
+<div class="max-w-7xl mx-auto px-8 h-full flex items-center justify-between">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white font-manrope">OC-Intelligence</div>
+<div class="hidden md:flex items-center space-gap-8 font-manrope font-medium tracking-tight">
+<a class="text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 pb-1 mx-4" href="#">Services</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-300 mx-4" href="#">Industries</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-300 mx-4" href="#">Case Studies</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-300 mx-4" href="#">About</a>
+</div>
+<button class="active:scale-95 transition-transform silk-gradient text-white px-6 py-2.5 rounded-full font-manrope font-semibold text-sm shadow-lg shadow-indigo-500/20">
+                Get Consultation
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden pt-xxl">
+<!-- Background Elements -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 ethereal-blur rounded-full"></div>
+<div class="absolute bottom-1/4 -right-20 w-80 h-80 ethereal-blur rounded-full bg-secondary"></div>
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter relative z-10">
+<div class="lg:col-span-7 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-primary mb-md inline-block tracking-[0.2em]">ETHEREAL PRECISION</span>
+<h1 class="font-h1 text-h1 text-on-background mb-lg max-w-2xl leading-[1.1]">
+                        Transforming Real-World Problems into <span class="text-transparent bg-clip-text silk-gradient">Intelligent Solutions</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-xl">
+                        We orchestrate high-fidelity AI and IoT systems that synchronize with your business goals, delivering calm, cognitively-rich digital environments for the modern enterprise.
+                    </p>
+<div class="flex flex-wrap gap-md">
+<button class="active:scale-95 transition-transform silk-gradient text-white px-8 py-4 rounded-xl font-manrope font-bold text-md shadow-xl shadow-indigo-500/25">
+                            Book a Consultation
+                        </button>
+<button class="active:scale-95 transition-transform glass-card text-on-background px-8 py-4 rounded-xl font-manrope font-bold text-md light-leak-border">
+                            Explore Our Work
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative hidden lg:block">
+<div class="relative w-full aspect-square glass-card rounded-xxl light-leak-border overflow-hidden flex items-center justify-center p-md">
+<img alt="Digital Intelligence Node" class="w-full h-full object-cover rounded-xl" data-alt="A sophisticated 3D abstract visualization of data nodes and neural streams in a minimalist white void. The image features soft glowing spheres connected by thin crystalline lines, illuminated by a soft violet and blue ambient light. The aesthetic is clean, high-end, and perfectly aligned with a light-mode silk brand identity, evoking a sense of calm intelligence and technological precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS4UyvG7fohQYBNsjlXqKFxuNegC8DKjSulR4EuGF5XvbMZUjb5_UqFCRkkOvA2CaQ6ZcFjU-ahKE0leTHJrtyY6_hmhHMIuuSvQCiLMM3iGreoMDUNN5BW-3J2yTG02c10jRke5Ylhl02qd135j3seckK7qzz3RbLXvjQNhtVrZcmWTJfGBCSEpOpG8mVzYyUyIIWaPAK2MMINFkl4uGwWzDgQBYe4Cq3Xkng8x9KtNyi8L8waod78iu4H0xmKkmVN9KkPIEUMA0"/>
+<!-- Floating Glass Chips -->
+<div class="absolute top-12 left-8 glass-card p-4 rounded-lg flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-caps text-on-surface">Predictive Analysis</span>
+</div>
+<div class="absolute bottom-16 right-8 glass-card p-4 rounded-lg flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary" data-icon="sensors">sensors</span>
+<span class="font-label-caps text-on-surface">Edge Intelligence</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Indicators -->
+<section class="max-w-7xl mx-auto px-8 mb-xxl">
+<div class="flex flex-wrap justify-between items-center opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+<span class="font-h3 text-h3 font-extrabold text-on-surface/50 italic px-4">FORBES</span>
+<span class="font-h3 text-h3 font-extrabold text-on-surface/50 italic px-4">TECHCRUNCH</span>
+<span class="font-h3 text-h3 font-extrabold text-on-surface/50 italic px-4">WIRED</span>
+<span class="font-h3 text-h3 font-extrabold text-on-surface/50 italic px-4">THE VERGE</span>
+<span class="font-h3 text-h3 font-extrabold text-on-surface/50 italic px-4">ENGADGET</span>
+</div>
+</section>
+<!-- Services Section (Bento Grid) -->
+<section class="max-w-7xl mx-auto px-8 mb-xxl">
+<div class="text-center mb-xxl">
+<span class="font-label-caps text-label-caps text-secondary mb-sm inline-block">OUR EXPERTISE</span>
+<h2 class="font-h2 text-h2 text-on-background">Cognitive Core Services</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- AI Development -->
+<div class="md:col-span-8 glass-card p-xl rounded-xxl light-leak-border relative overflow-hidden group">
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl silk-gradient flex items-center justify-center text-white mb-lg shadow-lg">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<h3 class="font-h3 text-h3 mb-md">AI Development</h3>
+<p class="font-body-md text-on-surface-variant max-w-md">
+                                Custom machine learning models tailored to decode complex market behaviors and internal operational friction.
+                            </p>
+</div>
+<div class="mt-xl">
+<ul class="grid grid-cols-2 gap-md font-body-sm text-on-surface-variant">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-body-sm" data-icon="check_circle">check_circle</span> NLP Processing</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-body-sm" data-icon="check_circle">check_circle</span> Neural Networks</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-body-sm" data-icon="check_circle">check_circle</span> Computer Vision</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-body-sm" data-icon="check_circle">check_circle</span> Predictive Analytics</li>
+</ul>
+</div>
+</div>
+<img alt="Server Architecture" class="absolute top-0 right-0 h-full w-1/3 object-cover opacity-10 group-hover:opacity-20 transition-opacity duration-700 pointer-events-none" data-alt="Close-up of high-tech server racks and glowing circuits, bathed in an ethereal soft violet and cyan light. The image captures a clean, professional data center aesthetic that feels breathable and modern, reflecting the brand's 'Ethereal Precision' identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuYJEXXb_j9VrfB9u_rMwjXwDjKkSnpcGNUIggrxeXtMHkhZjqdwI5QY2kn67x9RrF5KQw8L_HMV_jj6eUNiuNs75aQ1H8ZRqFHVMMmKcdrXHaGVJhkVY1Y06Fv7pIzq5wLIyjYrLEWSfYcvTdjKYxUPq4T3gNInd2r3mNvbdaFYe-ewG1LxBuJBFOg6gvJpsE6y4_TwO7-z8KFX4-vBOsWsMPRWKp8g45JoK1d_04B49kelp0vPtjMbaNRKCxrZJnLHY_ob0t7Ko"/>
+</div>
+<!-- Software Engineering -->
+<div class="md:col-span-4 glass-card p-xl rounded-xxl light-leak-border group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-lg">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<h3 class="font-h3 text-h3 mb-md">Software Engineering</h3>
+<p class="font-body-sm text-on-surface-variant">
+                        High-performance digital architectures that prioritize scalability and user cognitive ease.
+                    </p>
+<div class="mt-xl pt-lg border-t border-white/40">
+<span class="font-label-caps text-primary cursor-pointer hover:underline">View Architecture →</span>
+</div>
+</div>
+<!-- IoT -->
+<div class="md:col-span-4 glass-card p-xl rounded-xxl light-leak-border group">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center text-tertiary mb-lg">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<h3 class="font-h3 text-h3 mb-md">IoT Ecosystems</h3>
+<p class="font-body-sm text-on-surface-variant">
+                        Interconnected hardware and software layers that sense and react to physical environments in real-time.
+                    </p>
+<div class="mt-xl pt-lg border-t border-white/40">
+<span class="font-label-caps text-tertiary cursor-pointer hover:underline">Explore Edge →</span>
+</div>
+</div>
+<!-- Strategic About Section -->
+<div class="md:col-span-8 glass-card rounded-xxl light-leak-border relative overflow-hidden flex flex-col md:flex-row">
+<div class="md:w-1/2 p-xl flex flex-col justify-center">
+<span class="font-label-caps text-on-surface/40 mb-md">OUR MISSION</span>
+<h3 class="font-h3 text-h3 mb-md">Precision in Every Byte</h3>
+<p class="font-body-md text-on-surface-variant">
+                            We believe that technology should be an invisible catalyst for growth, not a source of complexity.
+                        </p>
+</div>
+<div class="md:w-1/2 min-h-[300px]">
+<img alt="OC-Intelligence Studio" class="w-full h-full object-cover" data-alt="A sunlit, minimalist high-end studio space with white furniture, large glass windows showing a soft blurred cityscape, and lush green plants. The lighting is warm and natural, creating a premium physical environment that reflects the visionary and professional personality of the OC-Intelligence brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJpS87PzJGPb8cQV-UzWqI19uGm0rdNUI9C8DTrNL7v1XZtcn1Le7P4bkUug6G9u5fMM4Un7j6_yTt8fpo0lBl1dYO9KGf79lLg8t72_FOPO5TBWNcE5nnvczf7-UhoOpMsk2qOSVcCSMi5mWxCCvfpSepgY-E8RUYCSDYrxNpZsZXttpME88vSEEV2kGlZ95eiGALCvZQ8IZoArWdCApyZ0BWFKQr6IQXJs72J8E2Fx8JKtOwwRFWiei5UEmeudEGs78RESQbVOI"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial Section -->
+<section class="bg-surface-container-low py-xxl">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col items-center text-center mb-xl">
+<span class="font-label-caps text-label-caps text-primary mb-sm">CLIENT VOICES</span>
+<h2 class="font-h2 text-h2 text-on-background">Trusted by Visionaries</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="p-lg rounded-xl glass-card light-leak-border">
+<div class="flex text-primary mb-md">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface mb-lg">
+                            "OC-Intelligence didn't just build a tool; they redefined how we interpret our manufacturing data. The clarity they brought to our operations is unparalleled."
+                        </p>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full silk-gradient"></div>
+<div>
+<p class="font-body-sm font-bold">Helena Vance</p>
+<p class="text-[12px] text-on-surface-variant">CTO, NexaCorp</p>
+</div>
+</div>
+</div>
+<div class="p-lg rounded-xl glass-card light-leak-border">
+<div class="flex text-primary mb-md">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface mb-lg">
+                            "The IoT ecosystem they implemented across our logistics fleet has reduced downtime by 24% in the first quarter alone. Incredible engineering."
+                        </p>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full silk-gradient"></div>
+<div>
+<p class="font-body-sm font-bold">Marcus Thorne</p>
+<p class="text-[12px] text-on-surface-variant">Director of Logistics, Aeris Global</p>
+</div>
+</div>
+</div>
+<div class="p-lg rounded-xl glass-card light-leak-border">
+<div class="flex text-primary mb-md">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md italic text-on-surface mb-lg">
+                            "Working with OC-Intelligence is like stepping into the future. Their minimalist approach to UI makes high-end data feel accessible."
+                        </p>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full silk-gradient"></div>
+<div>
+<p class="font-body-sm font-bold">Sarah Chen</p>
+<p class="text-[12px] text-on-surface-variant">Founder, LumiData</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-7xl mx-auto px-8 my-xxl">
+<div class="silk-gradient rounded-xxl p-xxl text-white text-center relative overflow-hidden shadow-2xl shadow-indigo-500/30">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+<div class="relative z-10">
+<h2 class="font-h1 text-h1 mb-lg">Ready to Architect Your Intelligence?</h2>
+<p class="font-body-lg mb-xl max-w-2xl mx-auto opacity-90">
+                        Join the elite enterprises transforming their operational hurdles into streamlined, data-driven successes.
+                    </p>
+<button class="bg-white text-primary px-xl py-lg rounded-xl font-manrope font-bold text-lg active:scale-95 transition-transform shadow-xl">
+                        Schedule a Strategic Consultation
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12 font-manrope text-sm leading-relaxed">
+<div>
+<span class="text-lg font-bold text-slate-900 dark:text-white mb-4 block">OC-Intelligence</span>
+<p class="text-slate-500 dark:text-slate-400 mb-6">
+                    Engineering ethereal precision for the world's most complex digital challenges.
+                </p>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors" data-icon="language">language</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer transition-colors" data-icon="share">share</span>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-6">Services</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">AI Development</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">IoT Solutions</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Software Systems</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-6">Company</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">About Us</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Case Studies</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">LinkedIn</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-6">Legal</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all underline-offset-4 hover:underline" href="#">Terms of Service</a></li>
+</ul>
+<p class="mt-8 text-slate-400 text-xs">
+                    © 2024 OC-Intelligence. Ethereal Precision in Digital Intelligence.
+                </p>
+</div>
+</div>
+</footer>
+</body></html>
